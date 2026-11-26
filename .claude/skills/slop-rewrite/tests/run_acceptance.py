@@ -207,14 +207,14 @@ def test_ai_tells_table_shape():
 def test_ai_tells_selftest():
     r = run(CHECK, "--selftest")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "규칙 67" in r.stdout, r.stdout
+    assert "규칙 71" in r.stdout, r.stdout
     print("PASS test_ai_tells_selftest")
 
 
 def test_ai_tells_list_handshake():
     r = run(CHECK, "--list", "--genre", "줄글")
     first = r.stdout.splitlines()[0]
-    assert first.startswith("ai-tells-ko 2026-10-26 · 규칙 67 ("), first   # 규칙 파일 버전. 규칙을 고치면 함께 올린다
+    assert first.startswith("ai-tells-ko 2026-11-26 · 규칙 71 ("), first   # 규칙 파일 버전. 규칙을 고치면 함께 올린다
     assert "활성" in first and "--genre 줄글" in first, first
     assert r.returncode == 0
     print("PASS test_ai_tells_list_handshake")
@@ -260,11 +260,12 @@ def test_ai_tells_json_envelope():
     d = json.loads(r.stdout)
     for k in ("tool", "rules_version", "genre", "rules_loaded", "rules_active", "file", "findings", "summary", "stats"):
         assert k in d, k
-    assert d["rules_loaded"] == 67
+    assert d["rules_loaded"] == 71
     for f in d["findings"]:
         for k in ("rule", "severity", "line", "col", "excerpt", "detail"):
             assert k in f, (k, f)
-    assert set(d["summary"]["skipped"]["human"]) == {"AT-24", "AT-25", "AT-33", "AT-60", "AT-61", "AT-65", "AT-66"}
+    assert set(d["summary"]["skipped"]["human"]) == {"AT-24", "AT-25", "AT-33", "AT-60", "AT-61", "AT-65", "AT-66",
+                                                    "AT-69", "AT-70", "AT-71"}
     assert set(d["summary"]["skipped"]["위임"]) == {"AT-40", "AT-41", "AT-42"}
     print("PASS test_ai_tells_json_envelope")
 
@@ -880,7 +881,8 @@ def test_skill_budget():
     2026-09-22 실험으로 SKILL.md 를 8.3K자·128줄로 올렸다 — J1 이 Step 1 에, J2 가 Step 3-1 에,
     Q6 이 Step 2-1 에 들어온다. 중복을 두 번 줄여 207자를 뺀 뒤의 값이다(Step 2-1 과 Step 3
     되돌림 설명 병합, 짧은 글 기제 설명 축약). 기각되는 실험이 생기면 그 단계를 빼고 한도도 되돌린다.
-    2026-09-23 P5 로 7,500자·120줄로 되돌렸다 — 읽기 검토를 켤 때만 도는 한 절로 줄였다(의미 검토는 2026-10-02 에 없앴다)."""
+    2026-09-23 P5 로 7,500자·120줄로 되돌렸다 — 읽기 검토를 켤 때만 도는 한 절로 줄였다(의미 검토는 2026-10-02 에 없앴다).
+    2026-11-26 사람 판단 행 셋(AT-69·70·71)과 AT-60 확장으로 검토 묶음이 8,637 → 9,403자가 됐다. 행을 줄인 뒤의 값이라 한도를 9,500자로 올렸다(결정 기록 0025)."""
     skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert len(skill) <= 7500 and skill.count("\n") <= 120, (len(skill), skill.count("\n"))
     assert len(BRIEF.read_text(encoding="utf-8")) <= 6000
@@ -889,7 +891,7 @@ def test_skill_budget():
     assert len(title_rule) <= 1300, len(title_rule)  # RT-01 입력 예산, 기존 묶음 한도는 유지
     examples = (ROOT / "styleguides/jangpm/examples.md")
     ex_len = len(examples.read_text(encoding="utf-8")) if examples.exists() else 0
-    assert len(p) - len(title_rule) - ex_len <= 9000, (len(p), ex_len)   # 예문은 Q3 의 새 입력이다
+    assert len(p) - len(title_rule) - ex_len <= 9500, (len(p), ex_len)   # 예문은 Q3 의 새 입력이다
     print("PASS test_skill_budget")
 
 
