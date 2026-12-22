@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kitlib import dump_json_sorted, force_utf8_stdout, load_kit, sha256_file, sha256_text, write_text  # noqa: E402
-from metrics import blocks_from_markdown  # noqa: E402
+from metrics import blocks_from_markdown, li_block  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (styleguide-builder collector)"}
 CONTAINER_CHAIN = ["section.gh-content", ".post-content", ".entry-content", ".article-content", "article", "main"]
@@ -181,6 +181,10 @@ def extract_html(html: str, slug: str, url: str, selector: str | None, noise: li
         txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
         if txt:
             blocks.append({"tag": el.name, "text": txt})
+            lead = el.find(["b", "strong"]) if el.name == "li" else None
+            head, full = (lead.get_text("", strip=True), el.get_text("", strip=True)) if lead else ("", "")
+            if head and full.startswith(head) and li_block(f"**{head}**{full[len(head):]}").get("bold_head"):
+                blocks[-1]["bold_head"] = True
     return {"slug": slug, "title": title, "pubDate": pub, "tags": tags, "excerpt": excerpt, "author": author,
             "url": url, "blocks": blocks, "container_strategy": strategy}
 

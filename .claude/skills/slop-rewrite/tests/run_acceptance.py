@@ -1847,9 +1847,9 @@ def test_prompt_dedupe():
     assert "처음 부른 이름" not in biz and "사물이 주어로" not in biz, biz
     assert "할 말을 예고하는 문장(「~에 대해 안내드리고자 합니다」, 「다음과 같이" in biz, "괄호 안 쉼표에서 나누지 않는다"
     rep = _build("개조식", orig=ROOT / FIX / "ai-draft-report.md")[1]
-    assert P.PARA not in rep and P.REPORT_BULLETS in rep and P.LIST_KEEP in rep, "개조식은 문단 재작성 줄 대신 불릿 줄"
+    assert P.PARA not in rep and P.JOIN not in rep and P.REPORT_BULLETS in rep and P.LIST_KEEP in rep, "개조식은 문단 재작성 줄 대신 불릿 줄"
     assert "같은 개념에 같은 용어" not in rep and "약어는 첫 등장에 풀고" in rep
-    assert P.PARA in jang
+    assert P.PARA in jang and P.JOIN in jang
     full = run(ALL, "--guide", "장피엠", "--pack", f"{FIX}/ai-draft-prose.md").stdout
     assert "문학적 비유" in full and "섹션 시퀀스" in full, "검토 묶음은 가이드 줄을 덜지 않는다"
     print("PASS test_prompt_dedupe")

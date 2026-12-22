@@ -1,13 +1,13 @@
 {
  "allow_todo": false,
  "output": "토스 글쓰기 문체 가이드라인.md",
- "output_sha256": "ac5fd64aeeae73a492ebf99cf04b05f331ad0629600209232969b57a2eaaf25a",
- "profile_sha256": "7659e6ba9776b7acf64c4e708780dddad6ee260d09b4f8dff310c137aba4603c",
+ "output_sha256": "92bf8dc7d6dae2370e3ee848ee0e89ce2be78ab27b939d0e7606f6a67055d314",
+ "profile_sha256": "6a90f2fdc3d50a4d6292aa9491912f188f72930b7c54e3bff6d67d87a2527781",
  "skill_version": "0.1.0",
- "stats_sha256": "8dd024199d0c43cb819ba7d686db031cf9f4543572ced5049827bc18a92ad205",
- "targets_sha256": "b56a4992ef28452deed19ea12ca32c44e3c1f38e410d97e6fe9000c6fbc0dfbb",
+ "stats_sha256": "b1776dbcaed4c12d029cdc1dc874b23a146ba408bc04ea056d2140d6d7aa86a8",
+ "targets_sha256": "656a751f330d1bd023f1559a06de1fe7b1be0ba99a75561df55cdc147a5d4569",
  "template": "kit:guideline.template.md",
  "template_sha256": "1e7997bda043ed748831a69baea1c32970b7c5eac8beef770d24e14e325db0b6",
- "version": "2026-10-26",
- "worksheet_sha256": "e381e783c71ce2e6688f7c95f2f44d2b894efdd712b3f7d411382db7d7bdcd45"
+ "version": "2026-12-22",
+ "worksheet_sha256": "475068efa8a8e06060f8e16425d9e4ace687a3eb9bef4532b7139d50a0b00ed5"
 }

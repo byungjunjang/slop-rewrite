@@ -85,7 +85,7 @@
  ],
  "policy_rules": {
   "ai_bullet_bold": {
-   "level": "hard",
+   "level": "soft",
    "max": 0
   },
   "banned_total": {

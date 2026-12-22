@@ -42,7 +42,7 @@
   },
   {
    "check": "⑦b 대조군 hard 실패 ≥ 5",
-   "detail": "8개",
+   "detail": "7개",
    "ok": true
   },
   {
@@ -58,6 +58,6 @@
  ],
  "corpus_sha256": "d8eb458f6450db05c29320c6610f898e68662dd24fd602c30ff4b7b832f3c066",
  "doc": "장피엠 글쓰기 문체 가이드라인.md",
- "doc_sha256": "e15c6902e91b725734310e055bf5ecdeef357d35b9a236b43c70829771a56a0b",
+ "doc_sha256": "49014a02f4ba83131079d487b68a630bc8eb4178ac7e01ba778a8666d14ff934",
  "passed": true
 }

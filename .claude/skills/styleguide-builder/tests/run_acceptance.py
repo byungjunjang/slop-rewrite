@@ -59,6 +59,11 @@ def main() -> int:
     for f in (TESTS / "fixtures" / "html").glob("*.html"):
         shutil.copy(f, kit / "corpus" / "html" / f.name)
     run(S / "collect.py", "--kit", kit, "--urls", TESTS / "fixtures" / "urls.txt")
+    sys.path.insert(0, str(S))
+    from collect import extract_html
+    lis = extract_html("<article><ul><li><strong>고르기</strong>: 본문</li><li>고르기: 본문</li><li><b>양식</b>을 따른다</li></ul></article>",
+                       "x", "", "article", [])["blocks"]
+    ok([bool(b.get("bold_head")) for b in lis] == [True, False, False], f"HTML 목록의 굵은 소제목 표시 ({lis})")
     print("[2] 정량·정성·렌더")
     run(S / "analyze_corpus.py", "--kit", kit)
     run(S / "derive_targets.py", "--kit", kit)

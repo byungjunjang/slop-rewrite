@@ -74,6 +74,12 @@ def t_markdown() -> None:
         check(m["n_sentences"] > 0, f"{f.name}: 본문 문장 {m['n_sentences']}")
     b = blocks_from_markdown("+ 노코드에 대한 관심이 생기셨나요?\n\n커뮤니티를 운영하고 있습니다.")
     check(all(x["tag"] == "p" for x in b), "'+ ' 접두어는 목록이 아니라 문단")
+    # 굵은 글씨가 스스로 닫히면 소제목, 문장으로 이어지면 강조다. 굵지 않은 라벨은 세지 않는다.
+    for line, n in (("- **고르기**: 본문입니다.", 1), ("- **고르기:** 본문입니다.", 1), ("- **고르기** — 본문입니다.", 1),
+                    ("- **고르기** = 본문입니다.", 1), ("1. **어디서 시작할까?** 본문입니다.", 1), ("- **고르기**", 1),
+                    ("- 고르기: 본문입니다.", 0), ("- **복잡한 양식**을 따르기 어렵습니다.", 0), ("5. **Save** 클릭", 0)):
+        got = analyze_blocks(blocks_from_markdown("본문 문장입니다.\n\n" + line))["ai_bullet_bold"]
+        check(got == n, f"불릿 볼드 소제목 {n}개 기대, {got}개: {line}")
 
 
 def t_snapshot(kit) -> None:

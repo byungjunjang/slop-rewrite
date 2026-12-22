@@ -163,6 +163,18 @@ _MD_INLINE = [
 ]
 
 
+# 스스로 닫히는 굵은 글씨(뒤에 콜론·줄표·등호, 문장부호로 끝남, 항목 전체). 문장으로 이어지면 강조라 세지 않는다.
+_BOLD_HEAD = re.compile(r"\*\*[^*]+(?:[:：.!?]\*\*|\*\*\s*(?:$|[:：—–=]|-\s))")
+
+
+def li_block(raw: str) -> dict:
+    """목록 항목 블록. 본문에서는 굵은 표시를 벗기므로 굵은 소제목인지는 벗기기 전에 적어 둔다."""
+    b = {"tag": "li", "text": _strip_inline(raw)}
+    if _BOLD_HEAD.match(raw):
+        b["bold_head"] = True
+    return b
+
+
 def _strip_inline(s: str) -> str:
     for rx, rep in _MD_INLINE:
         s = rx.sub(rep, s)
@@ -170,7 +182,7 @@ def _strip_inline(s: str) -> str:
 
 
 def blocks_from_markdown(text: str) -> list[dict]:
-    """반환: [{'tag': 'h'|'p'|'li'|'quote'|'hr'|'table', 'text': str}].
+    """반환: [{'tag': 'h'|'p'|'li'|'quote'|'hr'|'table', 'text': str}]. 굵은 소제목이 있는 li 에는 'bold_head': True 가 붙는다.
     코드 블록·YAML 헤더·HTML 주석·이미지 전용 줄은 버리고, 표 줄은 'table' 블록 하나로 묶는다(문장 통계 제외)."""
     lines = text.replace("\r\n", "\n").split("\n")
     if lines and lines[0].strip() == "---":            # front matter
@@ -227,7 +239,7 @@ def blocks_from_markdown(text: str) -> list[dict]:
         # '+ ' 는 한국어 글에서 문단 접두어(추신)로 쓰이므로 목록 표지로 보지 않는다
         m = re.match(r"^(?:[-*]|\d+[.)])\s+(.*)$", s)
         if m:
-            flush(); blocks.append({"tag": "li", "text": _strip_inline(m.group(1))}); continue
+            flush(); blocks.append(li_block(m.group(1))); continue
         m = re.match(r"^>\s?(.*)$", s)
         if m:
             flush(); blocks.append({"tag": "quote", "text": _strip_inline(m.group(1))}); continue
@@ -387,7 +399,7 @@ def analyze_blocks(blocks: list[dict], profile: dict | None = None, with_rhythms
     nh = len(heads)
 
     # AI 티 서식
-    bullet_bold = sum(1 for b in blocks if b["tag"] == "li" and re.match(r"^\*\*|^[^:]{1,25}:\s", b["text"]))
+    bullet_bold = sum(1 for b in blocks if b.get("bold_head"))
     one_sentence_paras = sum(1 for n in spp if n == 1)
 
     out = {

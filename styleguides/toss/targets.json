@@ -33,12 +33,6 @@
    "action": "규칙 제외",
    "metric": "closing_is_call_or_outlook",
    "observed": "11/61 true"
-  },
-  {
-   "action": "상한을 3로 넓힘",
-   "metric": "ai_bullet_bold",
-   "observed_max": 3,
-   "policy_max": 0
   }
  ],
  "_violations": [],
@@ -417,17 +411,17 @@
   },
   {
    "envelope": {
-    "max": 3,
+    "max": 0,
     "min": 0
    },
    "kind": "count",
    "label": "불릿 안 볼드 소제목",
-   "level": "hard",
-   "max": 3,
+   "level": "soft",
+   "max": 0,
    "metric": "ai_bullet_bold",
    "recommended": 0,
    "source": "policy",
-   "target_text": "3개 이하 (권장 0)"
+   "target_text": "0개 이하 (권장 0)"
   }
  ]
 }

@@ -9,13 +9,13 @@
   "2019-12-02",
   "2026-09-07"
  ],
- "metrics_sha256": "cfd2175ccbb77cbdcd6a9ae370ace070a419fa95606eab4a1e1f394fe21b1ac6",
+ "metrics_sha256": "dbee60995b0669de503a49670d8ed9780a10ac2165d09bf9f3788cef79e5278f",
  "n_posts": 61,
  "overall": {
   "after_long_n": 172,
   "after_long_next_mean": 53.9,
   "after_long_pct_le40": 32.0,
-  "ai_bullet_bold": 3,
+  "ai_bullet_bold": 0,
   "banned": {
    "그러므로": 1,
    "살펴보겠습니다": 1
@@ -17671,7 +17671,7 @@
    "after_long_n": 2,
    "after_long_next_mean": 65,
    "after_long_pct_le40": 0.0,
-   "ai_bullet_bold": 3,
+   "ai_bullet_bold": 0,
    "banned": {},
    "chars": 3447,
    "closing_is_call_or_outlook": false,
@@ -20267,5 +20267,5 @@
    "yeoreobun_dangsin": 0
   }
  },
- "profile_sha256": "7659e6ba9776b7acf64c4e708780dddad6ee260d09b4f8dff310c137aba4603c"
+ "profile_sha256": "6a90f2fdc3d50a4d6292aa9491912f188f72930b7c54e3bff6d67d87a2527781"
 }

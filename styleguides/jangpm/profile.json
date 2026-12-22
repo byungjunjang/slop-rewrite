@@ -31,7 +31,7 @@
   "sensory_total": {"max": 1, "level": "hard"},
   "banned_total": {"max": 2, "level": "hard"},
   "nonpref_total": {"max": 2, "level": "soft"},
-  "ai_bullet_bold": {"max": 0, "level": "hard"}
+  "ai_bullet_bold": {"max": 0, "level": "soft"}
  },
  "target_overrides": {},
  "control_sample": "${SKILL_DIR}/assets/samples/ai_draft.md",

@@ -51,7 +51,7 @@ RULE_SPEC = [
     ("opening_ok", "시작=이력·질문·정의", "bool", "eq", "soft", ""),
     ("closing_is_call_or_outlook", "끝 = 권유·전망·감사", "bool", "eq", "hard", ""),
     ("closing_is_summary", "끝 = 요약 문단", "bool", "eq", "hard", ""),
-    ("ai_bullet_bold", "불릿 안 볼드 소제목", "count", "max", "hard", "개"),
+    ("ai_bullet_bold", "불릿 안 볼드 소제목", "count", "max", "soft", "개"),
 ]
 COUNT_LIKE = {"count", "bool"}
 

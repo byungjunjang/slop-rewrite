@@ -389,7 +389,7 @@
    },
    "kind": "count",
    "label": "불릿 안 볼드 소제목",
-   "level": "hard",
+   "level": "soft",
    "max": 0,
    "metric": "ai_bullet_bold",
    "recommended": 0,
